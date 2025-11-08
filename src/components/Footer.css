@@ -1,0 +1,307 @@
+.footer {
+  background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.25)),
+              url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--neutral-white);
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Curved wave transition from previous section */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: var(--neutral-cream);
+  clip-path: ellipse(60% 100% at 50% 0%);
+  z-index: 0;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-names {
+  font-size: 5rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 5px;
+  font-family: 'Great Vibes', 'Brush Script MT', 'Lucida Handwriting', cursive;
+  color: var(--neutral-cream);
+  position: relative;
+}
+
+.footer-names-desktop {
+  white-space: nowrap;
+  display: inline-block;
+  animation: softGlow 3s ease-in-out infinite;
+}
+
+.footer-names-mobile {
+  display: none;
+}
+
+.footer-tagline {
+  font-size: 1.5rem;
+  margin: 0;
+  letter-spacing: 12px;
+  opacity: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5),
+               0 0 20px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 1.2s ease 0.3s backwards;
+}
+
+.footer-heart {
+  font-size: 3rem;
+  margin: 2rem 0 1.5rem 0;
+  animation: pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5),
+                 0 0 20px rgba(255, 223, 186, 0.4),
+                 0 0 30px rgba(255, 192, 203, 0.3);
+  }
+  50% {
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5),
+                 0 0 40px rgba(255, 223, 186, 0.8),
+                 0 0 60px rgba(255, 192, 203, 0.6),
+                 0 0 80px rgba(255, 255, 255, 0.4);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-copyright {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 400;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5),
+               0 0 15px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 1.2s ease 0.6s backwards;
+}
+
+.inline-heart {
+  color: var(--neutral-white);
+  font-size: 1rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 4rem 1.5rem;
+    min-height: 40vh;
+  }
+  
+  .footer-names {
+    font-size: 3.5rem;
+    letter-spacing: 3px;
+  }
+  
+  .footer-names-desktop {
+    display: none;
+  }
+  
+  .footer-names-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  
+  .footer-groom-name,
+  .footer-bride-name {
+    display: block;
+    font-size: 3.5rem;
+    line-height: 1.2;
+    background: linear-gradient(
+      135deg,
+      #fff5ee 0%,
+      #ffd7ba 20%,
+      #ffb088 40%,
+      #ff9cc1 60%,
+      #ffd7ba 80%,
+      #fff5ee 100%
+    );
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShimmerFooter 4s ease-in-out infinite, textGlowFooterMobile 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 245, 238, 0.9))
+            drop-shadow(0 0 30px rgba(255, 192, 203, 0.7))
+            drop-shadow(3px 3px 15px rgba(0, 0, 0, 0.6));
+  }
+  
+  .footer-name-separator {
+    font-size: 2.5rem;
+    color: #ffd7ba;
+    opacity: 0.95;
+    margin: 0.2rem 0;
+    text-shadow: 0 0 20px rgba(255, 245, 238, 0.9),
+                 0 0 30px rgba(255, 192, 203, 0.6);
+  }
+  
+  @keyframes gradientShimmerFooter {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  @keyframes textGlowFooterMobile {
+    0%, 100% {
+      filter: drop-shadow(0 0 15px rgba(255, 245, 238, 0.9))
+              drop-shadow(0 0 30px rgba(255, 192, 203, 0.7))
+              drop-shadow(3px 3px 15px rgba(0, 0, 0, 0.6));
+    }
+    50% {
+      filter: drop-shadow(0 0 30px rgba(255, 245, 238, 1))
+              drop-shadow(0 0 50px rgba(255, 192, 203, 0.9))
+              drop-shadow(0 0 60px rgba(255, 215, 0, 0.6))
+              drop-shadow(3px 3px 15px rgba(0, 0, 0, 0.6));
+    }
+  }
+  
+  .footer-tagline {
+    font-size: 1.1rem;
+    letter-spacing: 8px;
+  }
+  
+  .footer-heart {
+    font-size: 2.5rem;
+    margin: 1.5rem 0 1.2rem 0;
+  }
+  
+  .footer-copyright {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 3rem 1rem;
+    min-height: 40vh;
+  }
+  
+  .footer::before {
+    height: 100px;
+  }
+  
+  .footer-names {
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  
+  .footer-names-desktop {
+    display: none;
+  }
+  
+  .footer-names-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  
+  .footer-groom-name,
+  .footer-bride-name {
+    display: block;
+    font-size: 3.5rem;
+    line-height: 1.2;
+    background: linear-gradient(
+      135deg,
+      #fff5ee 0%,
+      #ffd7ba 20%,
+      #ffb088 40%,
+      #ff9cc1 60%,
+      #ffd7ba 80%,
+      #fff5ee 100%
+    );
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShimmerFooter 4s ease-in-out infinite, textGlowFooterMobile 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 245, 238, 0.9))
+            drop-shadow(0 0 30px rgba(255, 192, 203, 0.7))
+            drop-shadow(3px 3px 15px rgba(0, 0, 0, 0.6));
+  }
+  
+  .footer-name-separator {
+    font-size: 2.5rem;
+    color: #ffd7ba;
+    opacity: 0.95;
+    margin: 0.2rem 0;
+    text-shadow: 0 0 20px rgba(255, 245, 238, 0.9),
+                 0 0 30px rgba(255, 192, 203, 0.6);
+  }
+  
+  .footer-tagline {
+    font-size: 1rem;
+    letter-spacing: 6px;
+  }
+  
+  .footer-heart {
+    font-size: 2rem;
+    margin: 1.5rem 0 1rem 0;
+  }
+  
+  .footer-copyright {
+    font-size: 0.85rem;
+  }
+  
+  .inline-heart {
+    font-size: 0.9rem;
+  }
+}
+

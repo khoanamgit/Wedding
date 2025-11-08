@@ -1,0 +1,111 @@
+╔══════════════════════════════════════════════════════════════╗
+║        🎉 WEBSITE ĐÁM CƯỚI - HƯỚNG DẪN BẮT ĐẦU 🎉          ║
+╚══════════════════════════════════════════════════════════════╝
+
+📍 BƯỚC 1: MỞ TERMINAL/CMD
+   - Windows: Nhấn Win + R, gõ "cmd", Enter
+   - Mac: Cmd + Space, gõ "terminal", Enter
+
+📍 BƯỚC 2: DI CHUYỂN VÀO THƯ MỤC
+   cd d:\Wedding\wedding-website
+
+📍 BƯỚC 3: CHẠY WEBSITE
+   npm run dev
+
+📍 BƯỚC 4: MỞ TRÌNH DUYỆT
+   Truy cập: http://localhost:5173
+
+╔══════════════════════════════════════════════════════════════╗
+║                  ⚙️ TÙY CHỈNH THÔNG TIN                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+📝 Mở file: src/App.jsx
+
+Tìm phần "weddingData" và thay đổi:
+
+✅ coupleNames: Tên cô dâu chú rể
+✅ weddingDate: Ngày giờ cưới (định dạng: YYYY-MM-DDTHH:mm:ss)
+✅ story: Câu chuyện tình yêu
+✅ timeline: Các mốc thời gian quan trọng
+✅ photos: Đường dẫn ảnh cưới
+✅ venue: Thông tin địa điểm
+✅ bankInfo: Thông tin tài khoản
+
+╔══════════════════════════════════════════════════════════════╗
+║                  📸 THÊM ẢNH CƯỚI                           ║
+╚══════════════════════════════════════════════════════════════╝
+
+1. Tạo folder: public/images/
+2. Copy ảnh của bạn vào folder trên
+3. Trong App.jsx, thay đổi:
+
+   photos: [
+     '/images/anh-cuoi-1.jpg',
+     '/images/anh-cuoi-2.jpg',
+     '/images/anh-cuoi-3.jpg',
+   ]
+
+╔══════════════════════════════════════════════════════════════╗
+║              🚀 BUILD VÀ DEPLOY WEBSITE                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 BUILD:
+   npm run build
+   → File website sẽ có trong folder "dist/"
+
+🌐 DEPLOY (Miễn phí):
+
+   NETLIFY:
+   1. Vào netlify.com
+   2. Đăng ký tài khoản
+   3. Kéo thả folder "dist/" vào
+   4. Xong!
+
+   VERCEL:
+   1. Vào vercel.com
+   2. Đăng ký tài khoản
+   3. Import project từ GitHub
+   4. Deploy tự động
+
+╔══════════════════════════════════════════════════════════════╗
+║                    💡 TIPS HỮU ÍCH                          ║
+╚══════════════════════════════════════════════════════════════╝
+
+✨ Nén ảnh trước khi upload (sử dụng tinypng.com)
+✨ Test website trên mobile trước khi deploy
+✨ Chia sẻ link với bạn bè để test
+✨ Backup code thường xuyên
+
+╔══════════════════════════════════════════════════════════════╗
+║                  🆘 XỬ LÝ SỰ CỐ                             ║
+╚══════════════════════════════════════════════════════════════╝
+
+❌ Website không chạy?
+   → Xóa folder node_modules
+   → Chạy: npm install
+   → Chạy lại: npm run dev
+
+❌ Ảnh không hiển thị?
+   → Kiểm tra đường dẫn ảnh
+   → Đảm bảo ảnh trong folder public/
+   → Kiểm tra tên file (phân biệt chữ hoa/thường)
+
+❌ Lỗi khác?
+   → Đọc file HUONG_DAN.md
+   → Nhấn F12 trong trình duyệt để xem lỗi
+   → Google thông báo lỗi
+
+╔══════════════════════════════════════════════════════════════╗
+║            📚 TÀI LIỆU THAM KHẢO                            ║
+╚══════════════════════════════════════════════════════════════╝
+
+📖 README.md - Hướng dẫn tổng quan (Tiếng Anh)
+📖 HUONG_DAN.md - Hướng dẫn chi tiết (Tiếng Việt)
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║      🎊 CHÚC BẠN CÓ MỘT NGÀY CƯỚI THẬT HẠNH PHÚC! 🎊        ║
+║                      💑💕✨                                  ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+

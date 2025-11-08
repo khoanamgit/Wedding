@@ -1,0 +1,73 @@
+.rose-petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -50px;
+  background: radial-gradient(ellipse at center, #FFB6C1 0%, #FFC0CB 50%, #FFE4E1 100%);
+  border-radius: 50% 0 50% 0;
+  animation: fallAndSway linear infinite;
+  will-change: transform, opacity;
+}
+
+.rose-petal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 50%);
+  border-radius: inherit;
+}
+
+/* Animation rơi xuống và lắc lư */
+@keyframes fallAndSway {
+  0% {
+    transform: translateY(-50px) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(25vh) translateX(-20px) rotate(90deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) translateX(20px) rotate(180deg);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(75vh) translateX(-15px) rotate(270deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) translateX(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.rose-petal:nth-child(2n) {
+  animation-duration: 15s;
+}
+
+.rose-petal:nth-child(3n) {
+  border-radius: 0 50% 0 50%;
+  animation-duration: 18s;
+}
+
+.rose-petal:nth-child(4n) {
+  background: radial-gradient(ellipse at center, #FFC0CB 0%, #FFE4E1 50%, #FFB6C1 100%);
+}
+
+.rose-petal:nth-child(5n) {
+  background: radial-gradient(ellipse at center, #E8B4B8 0%, #D4A5A5 50%, #FFE4E1 100%);
+  border-radius: 50%;
+}
+

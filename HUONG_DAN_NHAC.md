@@ -1,0 +1,138 @@
+# 🎵 Hướng dẫn thêm nhạc nền "Ngày Hạnh Phúc"
+
+## 📁 Bước 1: Chuẩn bị file nhạc
+
+### Option A: Tải từ YouTube
+1. Truy cập YouTube và tìm bài **"Ngày Hạnh Phúc"**
+   - Link gợi ý: https://www.youtube.com/results?search_query=ngày+hạnh+phúc
+2. Sử dụng công cụ download YouTube to MP3:
+   - **Y2Mate**: https://y2mate.com/vi870
+   - **YTMP3**: https://ytmp3.nu/
+   - **SaveFrom**: https://savefrom.net/
+3. Download file MP3
+
+### Option B: Tải từ NhacCuaTui
+1. Truy cập: https://www.nhaccuatui.com
+2. Tìm kiếm: "Ngày Hạnh Phúc"
+3. Download nếu có tài khoản premium
+
+### Option C: Tải từ Zing MP3
+1. Truy cập: https://zingmp3.vn
+2. Tìm kiếm: "Ngày Hạnh Phúc"
+3. Download nếu có tài khoản premium
+
+## 📂 Bước 2: Đặt file vào đúng vị trí
+
+1. Đổi tên file thành: **`ngay-hanh-phuc.mp3`** (chữ thường, không dấu, dùng dấu gạch ngang)
+2. Copy file vào thư mục:
+   ```
+   wedding-website/public/music/ngay-hanh-phuc.mp3
+   ```
+3. Cấu trúc thư mục phải như sau:
+   ```
+   wedding-website/
+   ├── public/
+   │   └── music/
+   │       └── ngay-hanh-phuc.mp3  ← File của bạn ở đây
+   ├── src/
+   └── package.json
+   ```
+
+## 🎮 Bước 3: Kiểm tra
+
+1. Mở trình duyệt và truy cập website
+2. Bạn sẽ thấy nút music player ở góc dưới bên phải
+3. Click vào nút để bật/tắt nhạc
+4. Nhạc sẽ tự động phát khi bạn tương tác với trang (scroll, click)
+
+## 🎨 Tính năng Music Player
+
+✨ **Các tính năng đã có:**
+- 🔘 Nút tròn đẹp với icon âm thanh
+- 🌊 Animation sóng âm thanh khi đang phát
+- 🎵 Hiển thị tên bài hát đang phát
+- 🔄 Phát lặp lại tự động (loop)
+- 📱 Responsive cho mobile/tablet
+- 🎯 Tự động phát khi user tương tác
+- 🎭 Animation đẹp mắt với màu hồng phù hợp theme
+
+## 🔧 Tùy chỉnh nâng cao
+
+### Thay đổi bài hát khác
+
+Mở file `src/App.jsx` và tìm đoạn code:
+
+```jsx
+<MusicPlayer 
+  audioSrc="/music/ngay-hanh-phuc.mp3"
+  songName="Ngày Hạnh Phúc"
+/>
+```
+
+Thay đổi thành:
+
+```jsx
+<MusicPlayer 
+  audioSrc="/music/ten-bai-moi.mp3"
+  songName="Tên Bài Mới"
+/>
+```
+
+### Sử dụng link trực tuyến (không cần download)
+
+Nếu bạn có link trực tiếp đến file MP3:
+
+```jsx
+<MusicPlayer 
+  audioSrc="https://example.com/path/to/song.mp3"
+  songName="Ngày Hạnh Phúc"
+/>
+```
+
+### Điều chỉnh vị trí nút player
+
+Mở file `src/components/MusicPlayer.css` và sửa:
+
+```css
+.music-player {
+  position: fixed;
+  bottom: 2rem;  /* Thay đổi khoảng cách từ dưới */
+  right: 2rem;   /* Thay đổi khoảng cách từ phải */
+  /* Hoặc thay right thành left để đặt bên trái */
+}
+```
+
+## ⚠️ Lưu ý quan trọng
+
+1. **Định dạng file**: Đảm bảo file là MP3 (format phổ biến nhất, hỗ trợ mọi trình duyệt)
+2. **Kích thước**: Nên giữ file dưới 10MB để tải nhanh
+3. **Tên file**: Không dùng dấu tiếng Việt, khoảng trắng. Dùng dấu gạch ngang `-`
+4. **Bản quyền**: Đảm bảo bạn có quyền sử dụng nhạc (cho mục đích cá nhân thường OK)
+5. **Auto-play**: Trình duyệt chặn auto-play cho đến khi user tương tác (click, scroll)
+
+## 🐛 Xử lý lỗi thường gặp
+
+### ❌ Nhạc không phát
+- ✅ Kiểm tra file có đúng vị trí `public/music/`
+- ✅ Kiểm tra tên file khớp với code
+- ✅ Thử click nút player sau khi trang load xong
+- ✅ Kiểm tra console (F12) xem có lỗi gì
+
+### ❌ File không tìm thấy
+- ✅ Đảm bảo thư mục `public/music/` đã được tạo
+- ✅ Tên file phải chính xác: `ngay-hanh-phuc.mp3`
+- ✅ Restart dev server sau khi thêm file mới
+
+### ❌ Nút player không hiện
+- ✅ Kiểm tra `MusicPlayer` đã được import trong `App.jsx`
+- ✅ Check console (F12) xem có lỗi JavaScript
+
+## 🎊 Hoàn thành!
+
+Bây giờ website của bạn đã có nhạc nền đẹp mắt với bài "Ngày Hạnh Phúc"! 🎉
+
+Nếu cần hỗ trợ thêm, hãy kiểm tra:
+- Console của trình duyệt (F12)
+- File structure và tên file
+- Code trong `App.jsx`
+

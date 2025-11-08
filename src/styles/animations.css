@@ -1,0 +1,106 @@
+/* Scroll Animations */
+
+/* Fade In từ dưới lên */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In từ trái sang */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fade In từ phải sang */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade In đơn giản */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Classes để apply animations */
+.scroll-hidden {
+  opacity: 0;
+}
+
+.scroll-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.scroll-fade-in-left {
+  animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+.scroll-fade-in-right {
+  animation: fadeInRight 0.8s ease-out forwards;
+}
+
+.scroll-scale-in {
+  animation: scaleIn 0.8s ease-out forwards;
+}
+
+.scroll-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* Delay classes */
+.scroll-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.scroll-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.scroll-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.scroll-delay-4 {
+  animation-delay: 0.4s;
+}
+
+.scroll-delay-5 {
+  animation-delay: 0.5s;
+}
+

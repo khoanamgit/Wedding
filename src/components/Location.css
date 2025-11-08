@@ -1,0 +1,365 @@
+.location {
+  background: var(--neutral-cream);
+  padding: 5rem 2rem;
+}
+
+.location-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.location-section-title {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  color: var(--secondary-rose-gold);
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.location-main-grid {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Venue Section - Left */
+.venue-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.venue-info-card {
+  background: transparent;
+  padding: 2rem;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.venue-name {
+  font-size: 1.1rem;
+  color: var(--neutral-dark);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.venue-elegant-name {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 2.2rem;
+  color: var(--primary-rose);
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.venue-hall-name {
+  font-size: 1rem;
+  color: var(--neutral-dark);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.venue-address {
+  font-size: 0.95rem;
+  color: var(--neutral-gray);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.venue-time {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: none;
+  font-size: 1rem;
+  color: var(--neutral-dark);
+  font-weight: 500;
+}
+
+.time-icon {
+  color: var(--accent-coral);
+  font-size: 1.1rem;
+}
+
+.venue-map {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: var(--border-light);
+  background: var(--neutral-white);
+}
+
+.venue-map iframe {
+  display: block;
+  width: 100%;
+  height: 250px;
+}
+
+/* Couple Bank Section - Right */
+.couple-bank-section {
+  background: transparent;
+  padding: 2rem 0;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  padding: 1rem 0;
+}
+
+.person-card:hover {
+  transform: translateY(-3px);
+}
+
+.person-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--primary-peach);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-role {
+  font-size: 0.9rem;
+  color: var(--neutral-gray);
+  margin-bottom: 0.3rem;
+  font-weight: 400;
+}
+
+.person-name {
+  font-size: 1.3rem;
+  color: var(--primary-rose);
+  margin-bottom: 1rem;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* QR Code */
+.qr-code {
+  width: 130px;
+  height: 130px;
+  margin: 0.8rem 0;
+  background: var(--neutral-white);
+  border-radius: 8px;
+  padding: 0.4rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.qr-code img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neutral-light-gray);
+  border-radius: 6px;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1.5px;
+  padding: 8px;
+}
+
+.qr-dot {
+  width: 100%;
+  aspect-ratio: 1;
+  background: transparent;
+  border-radius: 1px;
+}
+
+.qr-dot.filled {
+  background: var(--neutral-dark);
+}
+
+/* Bank Details */
+.bank-details {
+  margin-top: 0.8rem;
+  padding-top: 1rem;
+  border-top: none;
+  width: 100%;
+}
+
+.bank-account {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--neutral-dark);
+  margin-bottom: 0.3rem;
+  font-family: 'Courier New', monospace;
+}
+
+.bank-name {
+  font-size: 0.85rem;
+  color: var(--neutral-gray);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .location-main-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .couple-bank-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .location {
+    padding: 4rem 1.5rem;
+  }
+  
+  .location-section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  
+  .venue-elegant-name {
+    font-size: 2rem;
+  }
+  
+  .venue-info-card {
+    padding: 1.5rem;
+  }
+  
+  .venue-map iframe {
+    height: 220px;
+  }
+  
+  .couple-bank-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+  
+  .person-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .person-name {
+    font-size: 1.3rem;
+  }
+  
+  .qr-code {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .bank-account {
+    font-size: 0.9rem;
+  }
+  
+  .bank-name {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .location {
+    padding: 3rem 1rem;
+  }
+  
+  .location-section-title {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .location-main-grid {
+    gap: 2rem;
+  }
+  
+  .venue-name {
+    font-size: 1rem;
+  }
+  
+  .venue-elegant-name {
+    font-size: 1.8rem;
+  }
+  
+  .venue-hall-name {
+    font-size: 0.95rem;
+  }
+  
+  .venue-address {
+    font-size: 0.9rem;
+  }
+  
+  .venue-time {
+    font-size: 0.95rem;
+  }
+  
+  .venue-map iframe {
+    height: 200px;
+  }
+  
+  .couple-bank-section {
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+  }
+  
+  .person-avatar {
+    width: 90px;
+    height: 90px;
+    border-width: 3px;
+  }
+  
+  .person-role {
+    font-size: 0.85rem;
+  }
+  
+  .person-name {
+    font-size: 1.2rem;
+  }
+  
+  .qr-code {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .bank-account {
+    font-size: 0.85rem;
+  }
+  
+  .bank-name {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-section-title {
+    font-size: 1.8rem;
+  }
+  
+  .venue-elegant-name {
+    font-size: 2rem;
+  }
+}

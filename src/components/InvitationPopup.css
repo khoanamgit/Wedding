@@ -1,0 +1,2087 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&display=swap');
+
+.invitation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center; /* Default center cho guest check popup */
+  justify-content: center;
+  z-index: 10000;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease-out;
+  backdrop-filter: blur(12px);
+  will-change: opacity;
+}
+
+/* Khi hiển thị invitation popup (không phải guest check), cho phép scroll */
+.invitation-overlay:has(.invitation-popup) {
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.invitation-overlay.fade-out {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+/* Guest Check Popup */
+.guest-check-popup {
+  background: linear-gradient(135deg, #FFFCF8 0%, #FFF8F0 100%);
+  border-radius: 25px;
+  max-width: 500px;
+  width: 100%;
+  padding: 3rem 2.5rem;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(139, 69, 85, 0.4),
+              0 0 0 1px rgba(212, 161, 100, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 4px solid #D4A164;
+  text-align: center;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.guest-check-popup.slide-down {
+  animation: slideDown 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.guest-check-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.guest-check-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF8FA3 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+  margin-bottom: 1rem;
+}
+
+.guest-check-title {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 2.2rem;
+  color: #8B4555;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.guest-check-subtitle {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.2rem;
+  color: #666;
+  margin: 0;
+  font-style: normal;
+  letter-spacing: 0.5px;
+}
+
+.guest-check-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.phone-input-group {
+  position: relative;
+  width: 100%;
+}
+
+.phone-icon {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #8B4555;
+}
+
+.phone-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3.5rem;
+  border: 2px solid #D4A164;
+  border-radius: 50px;
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.2rem;
+  color: #333;
+  background: white;
+  transition: all 0.3s ease;
+  outline: none;
+  letter-spacing: 0.5px;
+}
+
+.phone-input:focus {
+  border-color: #8B4555;
+  box-shadow: 0 0 0 4px rgba(139, 69, 85, 0.1);
+}
+
+.phone-input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+.check-phone-btn {
+  background: linear-gradient(135deg, #8B4555 0%, #B76E79 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 2.5rem;
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.3rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  box-shadow: 0 8px 25px rgba(139, 69, 85, 0.3);
+  will-change: transform;
+  letter-spacing: 1px;
+}
+
+.check-phone-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(139, 69, 85, 0.4);
+}
+
+.check-phone-btn:active {
+  transform: translateY(0);
+}
+
+.btn-arrow {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.check-phone-btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+.phone-hint {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.05rem;
+  color: #666;
+  margin: 0;
+  font-style: normal;
+  letter-spacing: 0.5px;
+}
+
+/* Guest Name Display */
+.guest-name-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF5E6 100%);
+  border-radius: 50px;
+  border: 2px solid #C89968;
+  box-shadow: 0 4px 12px rgba(200, 153, 104, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+}
+
+.guest-name-display::before {
+  content: '✧';
+  position: absolute;
+  left: 10px;
+  color: #C89968;
+  opacity: 0.5;
+  font-size: 1rem;
+}
+
+.guest-name-display::after {
+  content: '✧';
+  position: absolute;
+  right: 10px;
+  color: #C89968;
+  opacity: 0.5;
+  font-size: 1rem;
+}
+
+.guest-heart-icon {
+  color: #E89880;
+  font-size: 1rem;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+.guest-display-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: #3E2723;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Chibi Couple - Slide 1 */
+.chibi-couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.chibi-avatar {
+  position: relative;
+  text-align: center;
+}
+
+.chibi-avatar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FFB6C1;
+  box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.chibi-avatar:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.chibi-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB6C1, #E89880);
+  border: 3px solid white;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(232, 152, 128, 0.4);
+}
+
+.chibi-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.chibi-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 0.9rem;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.chibi-heart {
+  font-size: 2rem;
+  color: #E89880;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(232, 152, 128, 0.3));
+}
+
+/* Chibi Couple Small - Slide 2 & 3 */
+.chibi-couple-small,
+.chibi-couple-bow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.chibi-small {
+  position: relative;
+  text-align: center;
+}
+
+.chibi-small img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFB6C1;
+  box-shadow: 0 3px 10px rgba(255, 143, 163, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.chibi-small:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.chibi-emoji {
+  font-size: 2rem;
+  display: none;
+}
+
+.chibi-rings {
+  font-size: 1.8rem;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.groom-chibi img,
+.groom img {
+  border-color: #5D8AA8;
+}
+
+.bride-chibi img,
+.bride img {
+  border-color: #FFB6C1;
+}
+
+/* Family Info Section */
+.family-info-section {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFEFD5 100%);
+  border-radius: 15px;
+  padding: 1rem;
+  margin: 0;
+  border: 3px solid #C89968;
+  box-shadow: 0 6px 24px rgba(200, 153, 104, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.family-info-section::before {
+  content: '♥';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FFFFFF, #FFEFD5);
+  padding: 0 12px;
+  color: #E89880;
+  font-size: 1.3rem;
+  animation: heartBeat 2s ease-in-out infinite;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(232, 152, 128, 0.3);
+}
+
+.family-side {
+  text-align: center;
+}
+
+.family-label {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1rem;
+  color: #3E2723;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.8rem 0;
+  border-bottom: 2px solid #8B6F47;
+  padding-bottom: 0.4rem;
+}
+
+.family-member {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.1rem;
+  color: #3E2723;
+  margin: 0.4rem 0;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+.family-child {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.05rem;
+  color: #4E342E;
+  margin: 0.6rem 0 0 0;
+  font-style: normal;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #8B6F47;
+  letter-spacing: 0.5px;
+}
+
+.family-divider-heart {
+  font-size: 2rem;
+  color: #E89880;
+  animation: heartBeat 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(232, 152, 128, 0.3));
+}
+
+.invitation-popup {
+  background: linear-gradient(135deg, #FFFCF8 0%, #FFF8F0 100%);
+  border-radius: 20px;
+  max-width: 1100px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(139, 69, 85, 0.4),
+              0 0 0 1px rgba(212, 161, 100, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 4px solid #D4A164;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.invitation-popup.slide-down {
+  animation: slideDown 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+  }
+  to { 
+    opacity: 1; 
+  }
+}
+
+@keyframes fadeOut {
+  from { 
+    opacity: 1; 
+  }
+  to { 
+    opacity: 0; 
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(20px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+.close-invitation {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #D4A164;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  color: #8B4555;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+}
+
+.close-invitation:hover {
+  background: #8B4555;
+  color: white;
+  transform: rotate(90deg);
+  box-shadow: 0 6px 20px rgba(139, 69, 85, 0.3);
+}
+
+.invitation-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+  height: auto;
+}
+
+/* Left Side - Single Scroll Content */
+.invitation-left {
+  background: linear-gradient(135deg, #FFF9F5 0%, #FFE8DC 50%, #FFD4C4 100%);
+  border-right: 4px solid #C89968;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: inset -1px 0 0 rgba(200, 153, 104, 0.3);
+}
+
+.invitation-scroll-content {
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.4), transparent 50%);
+}
+
+/* Section Divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.divider-star {
+  color: #C89968;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.divider-ornament {
+  color: #C89968;
+  font-size: 1.8rem;
+  opacity: 0.8;
+  text-shadow: 0 2px 3px rgba(200, 153, 104, 0.4);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.thank-you-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+
+.invitation-ornament {
+  text-align: center;
+  font-size: 2rem;
+  color: #C89968;
+  opacity: 0.8;
+  flex-shrink: 0;
+  text-shadow: 0 2px 3px rgba(200, 153, 104, 0.4);
+  filter: drop-shadow(0 2px 4px rgba(200, 153, 104, 0.25));
+}
+
+.top-ornament {
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.top-ornament::before,
+.top-ornament::after {
+  content: '✦';
+  font-size: 0.8rem;
+  color: #C89968;
+  opacity: 0.6;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.top-ornament::before {
+  left: 30%;
+}
+
+.top-ornament::after {
+  right: 30%;
+}
+
+.bottom-ornament {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  display: block;
+  position: relative;
+}
+
+.bottom-ornament::before,
+.bottom-ornament::after {
+  content: '✦';
+  font-size: 0.8rem;
+  color: #C89968;
+  opacity: 0.6;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bottom-ornament::before {
+  left: 30%;
+}
+
+.bottom-ornament::after {
+  right: 30%;
+}
+
+.invitation-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.wedding-announcement {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.5rem;
+  font-style: normal;
+  color: #3E2723;
+  margin-bottom: 0.8rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.invitation-subtitle {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.1rem;
+  color: #6B5A42;
+  font-style: italic;
+  margin: 0.8rem 0;
+  letter-spacing: 0.5px;
+}
+
+.divider-line {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C89968, transparent);
+  margin: 0 auto;
+  box-shadow: 0 1px 2px rgba(200, 153, 104, 0.3);
+}
+
+.ceremony-info {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ceremony-title {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 2.2rem;
+  text-align: center;
+  color: #3E2723;
+  margin: 0;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: none;
+  flex-shrink: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.couple-names-section {
+  text-align: center;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.groom-name,
+.bride-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #3E2723;
+  margin: 0.3rem 0;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hearts-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.heart {
+  font-size: 1.5rem;
+  color: #E89880;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(232, 152, 128, 0.3));
+}
+
+.and {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #3E2723;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.event-details {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8DC 100%);
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 24px rgba(200, 153, 104, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 3px solid #C89968;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.event-details::before {
+  content: '❦';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FFFFFF, #FFF8DC);
+  padding: 0 12px;
+  color: #C89968;
+  font-size: 1.3rem;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(200, 153, 104, 0.3);
+}
+
+.detail-item {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  margin: 0.8rem 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #F5E6D3;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+  min-width: 35px;
+}
+
+.detail-text {
+  flex: 1;
+}
+
+.detail-label {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1rem;
+  color: #3E2723;
+  margin: 0 0 0.2rem 0;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.15rem;
+  color: #3E2723;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+.detail-address {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.05rem;
+  color: #4E342E;
+  margin: 0.2rem 0 0 0;
+  font-style: normal;
+  letter-spacing: 0.5px;
+}
+
+.invitation-message {
+  text-align: center;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFEFD5 100%);
+  border-radius: 10px;
+  border: 2px dashed #C89968;
+  margin: 0;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(200, 153, 104, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+}
+
+.invitation-message::before,
+.invitation-message::after {
+  content: '✿';
+  position: absolute;
+  color: #C89968;
+  opacity: 0.5;
+  font-size: 1.5rem;
+}
+
+.invitation-message::before {
+  top: 10px;
+  left: 15px;
+}
+
+.invitation-message::after {
+  bottom: 10px;
+  right: 15px;
+}
+
+.invitation-message p {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.3rem;
+  color: #3E2723;
+  margin: 0.4rem 0;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+/* Thank You Slide */
+.thank-you-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 2rem;
+  padding-top: 3rem;
+}
+
+.thank-icon {
+  font-size: 4.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.thank-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  color: #6B4423;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(107, 68, 35, 0.3);
+}
+
+.message-decoration {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.decoration-hearts {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.8rem;
+  color: #E89880;
+}
+
+.decoration-hearts span {
+  animation: heartBeat 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+  filter: drop-shadow(0 2px 4px rgba(232, 152, 128, 0.3));
+}
+
+.decoration-hearts span:nth-child(1) { --i: 0; }
+.decoration-hearts span:nth-child(2) { --i: 1; }
+.decoration-hearts span:nth-child(3) { --i: 2; }
+
+.closing-text {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.6rem;
+  color: #6B4423;
+  margin: 0 0 0.5rem 0;
+  font-style: normal;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(107, 68, 35, 0.25);
+}
+
+.closing-subtext {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.3rem;
+  color: #6B5A42;
+  margin: 0;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+/* Right Side - Visual */
+.invitation-right {
+  background: linear-gradient(135deg, #8B4555 0%, #6D4545 50%, #5D3A3A 100%);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.invitation-image-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(212, 161, 100, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+}
+
+.image-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem;
+}
+
+.elegant-frame {
+  position: relative;
+  padding: 3rem 2rem;
+  margin: 0 auto 2rem;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 3px solid #D4A164;
+}
+
+.tl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.tr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.br {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+.couple-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.initial {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 4.5rem;
+  color: #D4A164;
+  font-weight: 400;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+.initial-divider {
+  font-size: 2rem;
+  color: white;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.save-date-text {
+  color: white;
+}
+
+.save-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin: 0 0 1rem 0;
+  color: #F5E6D3;
+}
+
+.date-large {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: white;
+  margin: 1rem 0;
+  letter-spacing: 2px;
+}
+
+.decorative-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.decorative-line span {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4A164, transparent);
+}
+
+.line-heart {
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  color: #D4A164;
+  font-size: 1.2rem;
+}
+
+.quote-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-top: 2px solid rgba(212, 161, 100, 0.3);
+}
+
+.quote-text {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.35rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0.3rem 0;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.quote-author {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  font-size: 1.1rem;
+  color: #D4A164;
+  margin: 1rem 0 0 0;
+  font-style: normal;
+  letter-spacing: 0.5px;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .invitation-overlay {
+    padding: 1rem;
+  }
+  
+  /* Guest check popup vẫn center */
+  .invitation-overlay:has(.guest-check-popup) {
+    align-items: center;
+    overflow-y: hidden;
+  }
+  
+  /* Invitation popup cho phép scroll */
+  .invitation-overlay:has(.invitation-popup) {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  
+  .invitation-popup {
+    max-height: none;
+    margin: 1rem auto;
+    width: 100%;
+  }
+  
+  .invitation-content {
+    grid-template-columns: 1fr;
+    max-height: none;
+    height: auto;
+  }
+
+  .invitation-left {
+    border-right: none;
+    border-bottom: 3px solid #D4A164;
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .invitation-scroll-content {
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    gap: 1.2rem;
+  }
+  
+  .section-divider {
+    margin: 1.2rem 0;
+  }
+  
+  .divider-ornament {
+    font-size: 1.5rem;
+  }
+  
+  .invitation-right {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .invitation-ornament {
+    font-size: 1.5rem;
+  }
+  
+  .top-ornament {
+    margin-bottom: 0.8rem;
+  }
+  
+  .bottom-ornament {
+    margin-top: 0.8rem;
+  }
+  
+  .invitation-header {
+    margin-bottom: 1rem;
+  }
+  
+  .ceremony-title {
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .ceremony-info {
+    gap: 1rem;
+  }
+  
+  .thank-title {
+    font-size: 3rem;
+  }
+  
+  .thank-icon {
+    font-size: 4rem;
+  }
+  
+  .thank-you-slide {
+    padding-top: 1.5rem;
+    gap: 1.3rem;
+  }
+  
+  .chibi-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .chibi-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .chibi-icon {
+    font-size: 2rem;
+  }
+  
+  .chibi-small img {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .chibi-emoji {
+    font-size: 1.8rem;
+  }
+
+  .groom-name,
+  .bride-name {
+    font-size: 2.5rem;
+    margin: 0.3rem 0;
+  }
+  
+  .couple-names-section {
+    margin: 0.8rem 0;
+  }
+  
+  .hearts-divider {
+    gap: 0.8rem;
+    margin: 0.8rem 0;
+  }
+  
+  .wedding-announcement {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .guest-display-name {
+    font-size: 1.6rem;
+  }
+  
+  .guest-name-display {
+    padding: 0.8rem 1.5rem;
+    margin: 0.8rem 0;
+  }
+  
+  .event-details {
+    padding: 1.2rem;
+  }
+  
+  .detail-item {
+    margin: 1rem 0;
+  }
+  
+  .family-info-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem;
+  }
+  
+  .family-label {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .family-member {
+    font-size: 1.1rem;
+    margin: 0.4rem 0;
+  }
+  
+  .family-child {
+    font-size: 1.05rem;
+    margin-top: 0.6rem;
+  }
+  
+  .family-divider-heart {
+    display: none;
+  }
+  
+  .elegant-frame {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .invitation-overlay {
+    padding: 0.5rem;
+  }
+  
+  /* Guest check popup vẫn center */
+  .invitation-overlay:has(.guest-check-popup) {
+    align-items: center;
+    overflow-y: hidden;
+  }
+  
+  /* Invitation popup cho phép scroll */
+  .invitation-overlay:has(.invitation-popup) {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  
+  .guest-check-popup {
+    padding: 2rem 1.5rem;
+    max-width: 100%;
+    margin: 0.5rem auto;
+  }
+  
+  .guest-check-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .guest-check-title {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .guest-check-subtitle {
+    font-size: 1rem;
+  }
+  
+  .phone-input {
+    font-size: 1.1rem;
+    padding: 0.9rem 0.9rem 0.9rem 3rem;
+  }
+  
+  .check-phone-btn {
+    font-size: 1.1rem;
+    padding: 0.9rem 2rem;
+  }
+  
+  .guest-display-name {
+    font-size: 1.5rem;
+  }
+  
+  .invitation-popup {
+    margin: 0.5rem 0;
+    max-height: none;
+    min-height: auto;
+    border-radius: 12px;
+    width: 100%;
+  }
+  
+  .invitation-content {
+    max-height: none;
+    height: auto;
+  }
+  
+  .close-invitation {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+  
+  .family-info-section {
+    padding: 1.5rem;
+  }
+  
+  .family-label {
+    font-size: 1rem;
+  }
+  
+  .family-member {
+    font-size: 1.15rem;
+  }
+  
+  .family-child {
+    font-size: 1.1rem;
+  }
+
+  .invitation-left {
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .invitation-right {
+    padding: 1.5rem 1.2rem;
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .invitation-scroll-content {
+    padding: 1.5rem 1.2rem;
+    gap: 1rem;
+  }
+  
+  .section-divider {
+    margin: 1rem 0;
+  }
+  
+  .divider-ornament {
+    font-size: 1.3rem;
+  }
+  
+  .invitation-ornament {
+    font-size: 1.5rem;
+  }
+  
+  .top-ornament {
+    margin-bottom: 0.6rem;
+  }
+  
+  .bottom-ornament {
+    margin-top: 0.6rem;
+  }
+  
+  .invitation-header {
+    margin-bottom: 0.8rem;
+  }
+  
+  .wedding-announcement {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .divider-line {
+    width: 70px;
+  }
+  
+  .guest-display-name {
+    font-size: 1.4rem;
+  }
+  
+  .guest-name-display {
+    padding: 0.7rem 1.3rem;
+    margin: 0.7rem 0;
+  }
+
+  .ceremony-title {
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .ceremony-info {
+    gap: 0.9rem;
+  }
+  
+  .couple-names-section {
+    margin: 0.7rem 0;
+  }
+  
+  .hearts-divider {
+    gap: 0.7rem;
+    margin: 0.7rem 0;
+  }
+  
+  .thank-title {
+    font-size: 2.5rem;
+  }
+  
+  .thank-icon {
+    font-size: 3rem;
+  }
+  
+  .thank-you-slide {
+    padding-top: 1rem;
+    gap: 1rem;
+  }
+  
+  .message-decoration {
+    gap: 0.9rem;
+  }
+  
+  .closing-text {
+    font-size: 1.2rem;
+  }
+
+  .groom-name,
+  .bride-name {
+    font-size: 2rem;
+    margin: 0.3rem 0;
+  }
+  
+  .heart {
+    font-size: 1rem;
+  }
+  
+  .and {
+    font-size: 1.8rem;
+  }
+
+  .event-details {
+    padding: 1.2rem;
+  }
+  
+  .detail-item {
+    margin: 0.8rem 0;
+    padding: 0.5rem 0;
+  }
+  
+  .detail-icon {
+    font-size: 1.4rem;
+    min-width: 32px;
+  }
+  
+  .detail-label {
+    font-size: 0.95rem;
+  }
+  
+  .detail-value {
+    font-size: 1.1rem;
+  }
+  
+  .detail-address {
+    font-size: 1rem;
+  }
+  
+  .family-info-section {
+    padding: 1rem;
+    gap: 1.2rem;
+  }
+  
+  .family-label {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .family-member {
+    font-size: 1.05rem;
+    margin: 0.35rem 0;
+  }
+  
+  .family-child {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+  
+  .invitation-message {
+    padding: 0.9rem;
+  }
+  
+  .invitation-message p {
+    font-size: 1.1rem;
+    margin: 0.25rem 0;
+  }
+  
+  .chibi-couple {
+    gap: 1.2rem;
+    margin: 0.8rem 0;
+  }
+  
+  .chibi-avatar img {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .chibi-placeholder {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .chibi-icon {
+    font-size: 2rem;
+  }
+  
+  .chibi-heart {
+    font-size: 1.6rem;
+  }
+  
+  .chibi-couple-small,
+  .chibi-couple-bow {
+    gap: 0.8rem;
+    margin: 0.6rem 0;
+  }
+  
+  .chibi-small img {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .chibi-emoji {
+    font-size: 1.6rem;
+  }
+  
+  .chibi-rings {
+    font-size: 1.6rem;
+  }
+  
+  .elegant-frame {
+    padding: 2rem 1rem;
+  }
+  
+  .frame-corner {
+    width: 50px;
+    height: 50px;
+    border-width: 2px;
+  }
+
+  .initial {
+    font-size: 3rem;
+  }
+  
+  .initial-divider {
+    font-size: 1.5rem;
+  }
+
+  .save-text {
+    font-size: 2.5rem;
+  }
+
+  .date-large {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+  
+  .quote-section {
+    padding: 1.2rem;
+  }
+  
+  .quote-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .invitation-overlay {
+    padding: 0.5rem;
+  }
+  
+  /* Guest check popup vẫn center */
+  .invitation-overlay:has(.guest-check-popup) {
+    align-items: center;
+    overflow-y: hidden;
+  }
+  
+  /* Invitation popup cho phép scroll */
+  .invitation-overlay:has(.invitation-popup) {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  
+  .guest-check-popup {
+    padding: 2.5rem 1.8rem;
+    border-radius: 18px;
+    max-width: 100%;
+    border-width: 3px;
+  }
+  
+  .guest-check-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+  
+  .guest-check-title {
+    font-size: 1.8rem;
+    letter-spacing: 0.8px;
+  }
+  
+  .guest-check-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  
+  .phone-input {
+    padding: 1rem 1rem 1rem 3.2rem;
+    font-size: 1.15rem;
+    border-width: 2px;
+  }
+  
+  .phone-icon {
+    font-size: 1.2rem;
+    left: 1.2rem;
+  }
+  
+  .check-phone-btn {
+    padding: 1rem 2.2rem;
+    font-size: 1.2rem;
+  }
+  
+  .guest-display-name {
+    font-size: 1.6rem;
+  }
+  
+  .guest-name-display {
+    padding: 0.9rem 1.5rem;
+    gap: 0.8rem;
+    margin: 0.8rem 0;
+    border-width: 2px;
+  }
+  
+  .guest-heart-icon {
+    font-size: 1rem;
+  }
+  
+  .guest-name-display::before,
+  .guest-name-display::after {
+    font-size: 1.2rem;
+  }
+  
+  .invitation-popup {
+    border-radius: 15px;
+    border-width: 3px;
+    margin: 0.5rem 0;
+    max-height: none;
+    width: 100%;
+  }
+  
+  .invitation-content {
+    max-height: none;
+    height: auto;
+  }
+  
+  .close-invitation {
+    top: 1rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    border-width: 2px;
+  }
+  
+  .family-info-section {
+    padding: 1.2rem 1rem;
+    gap: 1rem;
+    border-width: 2px;
+  }
+  
+  .family-info-section::before {
+    font-size: 1.5rem;
+    top: -15px;
+  }
+  
+  .family-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+  }
+  
+  .family-member {
+    font-size: 1.15rem;
+    margin: 0.4rem 0;
+  }
+  
+  .family-child {
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+  }
+  
+  .family-divider-heart {
+    font-size: 1.8rem;
+  }
+
+  .invitation-left {
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .invitation-right {
+    padding: 1.8rem 1.2rem;
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .invitation-scroll-content {
+    padding: 1.8rem 1.2rem;
+    gap: 1.2rem;
+  }
+  
+  .section-divider {
+    margin: 1.2rem 0;
+  }
+  
+  .divider-star {
+    font-size: 0.8rem;
+  }
+  
+  .divider-ornament {
+    font-size: 1.5rem;
+  }
+  
+  .invitation-ornament {
+    font-size: 1.8rem;
+  }
+  
+  .top-ornament {
+    margin-bottom: 0.6rem;
+  }
+  
+  .top-ornament::before,
+  .top-ornament::after {
+    font-size: 1rem;
+  }
+  
+  .bottom-ornament {
+    margin-top: 0.6rem;
+  }
+  
+  .bottom-ornament::before,
+  .bottom-ornament::after {
+    font-size: 1rem;
+  }
+  
+  .wedding-announcement {
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+  
+  .invitation-subtitle {
+    font-size: 1.05rem;
+    margin: 0.7rem 0;
+  }
+  
+  .divider-line {
+    width: 80px;
+    margin-top: 0.6rem;
+    height: 2px;
+  }
+  
+  .invitation-header {
+    margin-bottom: 1rem;
+  }
+
+  .ceremony-title {
+    font-size: 1.9rem;
+    letter-spacing: 0.8px;
+  }
+  
+  .ceremony-info {
+    gap: 1rem;
+  }
+  
+  .thank-title {
+    font-size: 2.8rem;
+  }
+  
+  .thank-icon {
+    font-size: 3.5rem;
+  }
+  
+  .closing-text {
+    font-size: 1.3rem;
+  }
+  
+  .closing-subtext {
+    font-size: 1.1rem;
+  }
+  
+  .decoration-hearts {
+    font-size: 1.6rem;
+  }
+  
+  .thank-you-slide {
+    padding-top: 1rem;
+    gap: 1.2rem;
+  }
+  
+  .message-decoration {
+    gap: 1rem;
+  }
+  
+  .chibi-avatar img {
+    width: 80px;
+    height: 80px;
+    border-width: 3px;
+  }
+  
+  .chibi-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .chibi-icon {
+    font-size: 2rem;
+  }
+  
+  .chibi-small img {
+    width: 55px;
+    height: 55px;
+    border-width: 2px;
+  }
+  
+  .chibi-emoji {
+    font-size: 1.8rem;
+  }
+  
+  .chibi-couple {
+    gap: 1.2rem;
+    margin: 1rem 0;
+  }
+  
+  .chibi-couple-small,
+  .chibi-couple-bow {
+    gap: 0.8rem;
+    margin: 0.8rem 0;
+  }
+  
+  .chibi-rings {
+    font-size: 2rem;
+  }
+  
+  .chibi-heart {
+    font-size: 2rem;
+  }
+
+  .groom-name,
+  .bride-name {
+    font-size: 2.2rem;
+    margin: 0.3rem 0;
+  }
+  
+  .couple-names-section {
+    margin: 0.8rem 0;
+  }
+  
+  .hearts-divider {
+    gap: 0.7rem;
+    margin: 0.7rem 0;
+  }
+  
+  .heart {
+    font-size: 1.2rem;
+  }
+  
+  .and {
+    font-size: 2rem;
+  }
+
+  .event-details {
+    padding: 1.2rem 1rem;
+    border-width: 2px;
+  }
+  
+  .event-details::before {
+    font-size: 1.5rem;
+    top: -15px;
+  }
+  
+  .detail-item {
+    margin: 0.8rem 0;
+    padding: 0.6rem 0;
+    gap: 0.8rem;
+  }
+  
+  .detail-icon {
+    font-size: 1.5rem;
+    min-width: 35px;
+  }
+  
+  .detail-label {
+    font-size: 1rem;
+  }
+  
+  .detail-value {
+    font-size: 1.15rem;
+  }
+  
+  .detail-address {
+    font-size: 1.05rem;
+  }
+  
+  .invitation-message {
+    padding: 1.2rem 1rem;
+    border-width: 2px;
+  }
+  
+  .invitation-message::before,
+  .invitation-message::after {
+    font-size: 1.8rem;
+  }
+  
+  .invitation-message::before {
+    top: 12px;
+    left: 12px;
+  }
+  
+  .invitation-message::after {
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .invitation-message p {
+    font-size: 1.2rem;
+    margin: 0.3rem 0;
+  }
+  
+  .elegant-frame {
+    padding: 2rem 1.2rem;
+  }
+  
+  .frame-corner {
+    width: 45px;
+    height: 45px;
+    border-width: 2px;
+  }
+  
+  .couple-initials {
+    gap: 1.3rem;
+    margin-bottom: 2rem;
+  }
+
+  .initial {
+    font-size: 3rem;
+  }
+  
+  .initial-divider {
+    font-size: 1.5rem;
+  }
+
+  .save-text {
+    font-size: 2.3rem;
+  }
+
+  .date-large {
+    font-size: 2rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .decorative-line {
+    gap: 1rem;
+    margin: 1.2rem 0;
+  }
+  
+  .decorative-line span {
+    width: 70px;
+    height: 2px;
+  }
+  
+  .line-heart {
+    font-size: 1.2rem;
+  }
+  
+  .quote-section {
+    padding: 1.3rem;
+    margin-top: 1.8rem;
+  }
+  
+  .quote-text {
+    font-size: 1.1rem;
+    margin: 0.4rem 0;
+  }
+  
+  .quote-author {
+    font-size: 1rem;
+    margin-top: 1.2rem;
+  }
+}
+
+/* Scrollbar styling cho left side */
+.invitation-left::-webkit-scrollbar,
+.invitation-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.invitation-left::-webkit-scrollbar-track {
+  background: rgba(255, 248, 240, 0.5);
+  border-radius: 10px;
+}
+
+.invitation-left::-webkit-scrollbar-thumb {
+  background: #D4A164;
+  border-radius: 10px;
+}
+
+.invitation-left::-webkit-scrollbar-thumb:hover {
+  background: #8B4555;
+}
+.invitation-right::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.invitation-right::-webkit-scrollbar-thumb {
+  background: rgba(212, 161, 100, 0.6);
+  border-radius: 10px;
+}
+
+.invitation-right::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 161, 100, 0.8);
+}
+

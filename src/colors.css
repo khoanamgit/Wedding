@@ -1,0 +1,40 @@
+/* Wedding Website Color Palette */
+:root {
+  /* Primary Colors - Rose Gold & Blush */
+  --primary-pink: #FFB6C1;
+  --primary-rose: #E8B4B8;
+  --primary-blush: #FFF0F5;
+  --primary-peach: #FFE4E1;
+  
+  /* Secondary Colors - Rose Gold */
+  --secondary-rose-gold: #B76E79;
+  --secondary-mauve: #D4A5A5;
+  --secondary-lavender: #E0BBE4;
+  
+  /* Accent Colors */
+  --accent-deep-rose: #8B4555;
+  --accent-coral: #FF8FA3;
+  --accent-champagne: #F7E7CE;
+  
+  /* Neutral Colors */
+  --neutral-white: #FFFFFF;
+  --neutral-cream: #FFF9F5;
+  --neutral-light-gray: #F5F5F5;
+  --neutral-gray: #666666;
+  --neutral-dark: #333333;
+  
+  /* Gradient Colors */
+  --gradient-pink: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 50%, #FFE4E1 100%);
+  --gradient-rose: linear-gradient(135deg, #E8B4B8 0%, #D4A5A5 50%, #B76E79 100%);
+  --gradient-sunset: linear-gradient(135deg, #FFE4E1 0%, #FFC0CB 50%, #E0BBE4 100%);
+  
+  /* Shadow & Effects */
+  --shadow-soft: 0 4px 15px rgba(255, 182, 193, 0.15);
+  --shadow-medium: 0 8px 25px rgba(255, 182, 193, 0.25);
+  --shadow-large: 0 15px 35px rgba(255, 182, 193, 0.35);
+  
+  /* Border */
+  --border-light: 2px solid var(--primary-peach);
+  --border-medium: 2px solid var(--primary-rose);
+}
+
